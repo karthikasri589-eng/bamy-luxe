@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAMY LUXE - Orders</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="Bamy Luxe logo" class="brand-image">
+        <div>
+          <p class="brand-name">Bamy Luxe</p>
+          <p class="brand-subtitle">Luxury Clothing Atelier</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="orders.html" class="nav-link active">Orders</a>
+        <a href="account.html" class="nav-link">Account</a>
+      </nav>
+    </header>
+    <main class="content-shell">
+      <section class="page-panel">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Order History</p>
+            <h2>Your luxury purchases</h2>
+          </div>
+          <p class="section-copy">Track every completed order with dates, status, and item breakdown.</p>
+        </div>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    function formatINR(amount) {
+      return '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+    }
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem('bamyLuxeOrders')) || [];
+      } catch { return []; }
+    }
+    function renderOrders() {
+      const orders = getOrders();
+      const ordersList = document.getElementById('ordersList');
+      if (!orders.length) {
+        ordersList.innerHTML = `<div class="warm-panel"><h3>No orders yet</h3><p>Your completed purchases will appear here after checkout.</p></div>`;
+        return;
+      }
+      ordersList.innerHTML = orders.map(order => `
+        <article class="order-card warm-panel">
+          <div class="order-card-header">
+            <div>
+              <h3>Order ${order.id || ''}</h3>
+              <p>${order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-IN', { month: 'long', day: 'numeric', year: 'numeric' }) : ''}</p>
+            </div>
+            <span class="status-pill">${order.status || 'Delivered'}</span>
+          </div>
+          <div class="order-item-list">
+            ${(order.items || []).map(item => `
+              <div class="order-item-meta">
+                <span>${item.name} x${item.quantity}</span>
+                <span>${formatINR(item.price * item.quantity * 85)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="summary-row total-row">
+            <span>Order total</span>
+            <strong>${formatINR(order.total * 85)}</strong>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderOrders();
+  </script>
+</body>
+</html>

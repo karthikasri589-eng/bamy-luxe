@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAMY LUXE - Products</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="Bamy Luxe logo" class="brand-image">
+        <div>
+          <p class="brand-name">Bamy Luxe</p>
+          <p class="brand-subtitle">Luxury Clothing Atelier</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="products.html" class="nav-link active">Shop</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="orders.html" class="nav-link">Orders</a>
+        <a href="account.html" class="nav-link">Account</a>
+      </nav>
+    </header>
+    <main class="content-shell">
+      <section class="page-panel">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Luxury Collection</p>
+            <h2>Shop the latest edits</h2>
+          </div>
+          <p class="section-copy">Tap any product to add it to your cart. Every item is styled for a warm light luxury experience.</p>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Example static product list (replace with dynamic if needed)
+    const products = [
+      {id:'bl001',name:'Satin Evening Dress',category:'Dresses',price:238,rating:4.9,image:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80',description:'Flowing silhouette in luxury satin with a soft warm glow.'},
+      {id:'bl002',name:'Cashmere Wrap Coat',category:'Outerwear',price:320,rating:4.8,image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80',description:'Elegant wrap coat with tailored shoulders and a cozy finish.'},
+      {id:'bl003',name:'Silk Blouse',category:'Tops',price:145,rating:4.7,image:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80',description:'Soft silk with a flattering neckline and refined cuff detail.'},
+      {id:'bl004',name:'Tailored Trousers',category:'Bottoms',price:198,rating:4.6,image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80',description:'High-waisted trousers with a fluid tapered profile.'},
+      {id:'bl005',name:'Luxury Knit Set',category:'Knitwear',price:178,rating:4.8,image:'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80',description:'Coordinated knit top and trousers for effortless lounge elegance.'},
+      {id:'bl006',name:'Golden Accent Midi',category:'Dresses',price:210,rating:4.9,image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80',description:'Midi dress with delicate accents and luxe drape.'},
+      {id:'bl007',name:'Leather Travel Bag',category:'Accessories',price:185,rating:4.7,image:'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=80',description:'Structured travel bag in premium leather with signature stitching.'},
+      {id:'bl008',name:'Pearl Detail Top',category:'Tops',price:162,rating:4.8,image:'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=900&q=80',description:'Refined top accented with pearl buttons and melody sleeves.'}
+    ];
+    function generateStars(rating) {
+      const filled = Math.round(rating);
+      return '★'.repeat(filled) + '☆'.repeat(5 - filled);
+    }
+    function formatINR(amount) {
+      return '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+    }
+    function renderProducts() {
+      document.getElementById('productGrid').innerHTML = products.map(product => `
+        <article class="product-card">
+          <div class="product-image" style="background-image:url('${product.image}')"></div>
+          <div class="product-body">
+            <div class="product-meta"><span>${product.category}</span><span class="rating">${generateStars(product.rating)} ${product.rating}</span></div>
+            <h3>${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="add-cart">
+              <strong>${formatINR(product.price * 85)}</strong>
+              <button class="primary-button" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderProducts();
+  </script>
+</body>
+</html>

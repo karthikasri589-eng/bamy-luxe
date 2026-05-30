@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" role="img" aria-labelledby="title desc">
+  <title id="title">Bamy Luxe logo</title>
+  <desc id="desc">Golden scripted Bamy Luxe logo on transparent background</desc>
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8E5B8"/>
+      <stop offset="45%" stop-color="#D7B87A"/>
+      <stop offset="100%" stop-color="#B98E51"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="200" fill="transparent"/>
+  <text x="50%" y="48%" text-anchor="middle" font-family="'Playfair Display', serif" font-size="100" font-weight="700" fill="url(#goldGradient)">
+    BL
+  </text>
+  <text x="50%" y="88%" text-anchor="middle" font-family="'Lora', serif" font-size="30" letter-spacing="0.28em" fill="#DFC288">
+    BAMY LUXE
+  </text>
+</svg>

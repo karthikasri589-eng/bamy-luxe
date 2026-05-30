@@ -1,0 +1,37 @@
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+app.post('/signin', (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password are required' });
+  }
+
+  // Replace this block with your own user validation logic.
+  if (email === 'user@example.com' && password === 'secret123') {
+    return res.json({ success: true, message: 'Signed in successfully' });
+  }
+
+  return res.status(401).json({ success: false, message: 'Invalid email or password' });
+});
+
+app.post('/generate', (req, res) => {
+  const { instruction } = req.body;
+
+  if (!instruction) {
+    return res.status(400).json({ error: 'Instruction is required' });
+  }
+
+  // Placeholder: generate code based on the provided instruction.
+  const generatedCode = `// Generated code for instruction:\n// ${instruction}`;
+
+  return res.json({ success: true, instruction, generatedCode });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});

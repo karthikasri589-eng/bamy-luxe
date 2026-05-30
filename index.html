@@ -1,0 +1,172 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAMY LUXE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="Bamy Luxe logo" class="brand-image">
+        <div>
+          <p class="brand-name">Bamy Luxe</p>
+          <p class="brand-subtitle">Luxury Clothing Atelier</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-link active" data-section="home-section">Home</button>
+        <button class="nav-link" data-section="shop-section">Shop</button>
+        <button class="nav-link" data-section="cart-section">Cart</button>
+        <button class="nav-link" data-section="orders-section">Orders</button>
+        <button class="nav-link" data-section="account-section">Account</button>
+      </nav>
+      <button id="logoutButton" class="ghost-button">Logout</button>
+    </header>
+
+    <main class="content-shell">
+      <section id="login-section" class="page-panel login-panel">
+        <div class="login-card">
+          <div class="login-hero">
+            <h1>Welcome to <span>BAMY LUXE</span></h1>
+            <p>An elegant luxury fashion destination. Sign in to explore curated collections, manage orders, and shop in style.</p>
+          </div>
+          <form id="loginForm" class="login-form">
+            <label>Email address</label>
+            <input id="loginEmail" type="email" placeholder="you@luxemail.com" required>
+            <label>Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter your password" required>
+            <button type="submit" class="primary-button">Sign In</button>
+            <p class="login-footnote">Demo access: use any email/password combo.</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="home-section" class="page-panel hidden">
+        <div class="hero-card warm-panel">
+          <div class="hero-copy">
+            <h2>Welcome back, <span id="welcomeName">Guest</span></h2>
+            <p>Discover warm luxury essentials crafted for every moment. Shop new arrivals, manage your account, and review your order history with ease.</p>
+            <div class="hero-links">
+              <button class="secondary-button" data-section="shop-section">Shop Now</button>
+              <button class="secondary-button" data-section="orders-section">View Orders</button>
+            </div>
+          </div>
+          <div class="hero-image"></div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Curated Luxury</h3>
+            <p>Eight elegant pieces selected for timeless comfort and premium style.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Effortless Checkout</h3>
+            <p>Secure cart flow with order totals, free shipping and easy purchase confirmation.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Account Control</h3>
+            <p>Update your profile, save delivery details, and keep your order history close.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="shop-section" class="page-panel hidden">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Luxury Collection</p>
+            <h2>Shop the latest edits</h2>
+          </div>
+          <p class="section-copy">Tap any product to add it to your cart. Every item is styled for a warm light luxury experience.</p>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section id="cart-section" class="page-panel hidden">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Your Cart</p>
+            <h2>Ready for checkout</h2>
+          </div>
+          <p class="section-copy">Review items, remove selections, and complete your purchase effortlessly.</p>
+        </div>
+        <div class="cart-shell">
+          <div id="cartList" class="cart-list"></div>
+          <aside class="cart-summary warm-panel">
+            <h3>Cart summary</h3>
+            <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+            <div class="summary-row"><span>Shipping</span><strong>Free</strong></div>
+            <div class="summary-row total-row"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+            <button id="checkoutButton" class="primary-button">Complete Purchase</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="orders-section" class="page-panel hidden">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Order History</p>
+            <h2>Your luxury purchases</h2>
+          </div>
+          <p class="section-copy">Track every completed order with dates, status, and item breakdown.</p>
+        </div>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+
+      <section id="account-section" class="page-panel hidden">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Account Profile</p>
+            <h2>Manage your details</h2>
+          </div>
+          <p class="section-copy">Update your name, email, phone, age and delivery address anytime.</p>
+        </div>
+        <div class="account-grid">
+          <form id="accountForm" class="account-form warm-panel">
+            <label>Full name</label>
+            <input id="accountName" type="text" placeholder="Avery Smith">
+            <label>Email address</label>
+            <input id="accountEmail" type="email" placeholder="you@luxemail.com">
+            <label>Phone number</label>
+            <input id="accountPhone" type="tel" placeholder="(555) 123-4567">
+            <label>Age</label>
+            <input id="accountAge" type="number" min="18" max="99" placeholder="28">
+            <label>Delivery address</label>
+            <textarea id="accountAddress" rows="4" placeholder="34 Golden Way, Suite 9, Milan"></textarea>
+            <label>Location details</label>
+            <div class="location-inputs">
+              <input id="locationLat" type="text" readonly placeholder="Latitude">
+              <input id="locationLng" type="text" readonly placeholder="Longitude">
+            </div>
+            <button id="detectLocationButton" type="button" class="secondary-button">Detect my location</button>
+            <div class="map-panel">
+              <div class="map-panel-header">
+                <div>
+                  <h4>Select your exact area</h4>
+                  <p id="locationLabel">Click on the map to choose your precise location.</p>
+                </div>
+              </div>
+              <div id="locationMap" class="location-map"></div>
+            </div>
+            <button type="submit" class="primary-button">Save Profile</button>
+          </form>
+          <div class="account-summary warm-panel">
+            <h3>Quick account stats</h3>
+            <div class="summary-row"><span>Orders placed</span><strong id="ordersCount">0</strong></div>
+            <div class="summary-row"><span>Items in cart</span><strong id="cartCount">0</strong></div>
+            <div class="summary-row"><span>Preferred category</span><strong id="preferredCategory">Luxury</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

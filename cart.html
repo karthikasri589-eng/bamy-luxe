@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAMY LUXE - Cart</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="Bamy Luxe logo" class="brand-image">
+        <div>
+          <p class="brand-name">Bamy Luxe</p>
+          <p class="brand-subtitle">Luxury Clothing Atelier</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="cart.html" class="nav-link active">Cart</a>
+        <a href="orders.html" class="nav-link">Orders</a>
+        <a href="account.html" class="nav-link">Account</a>
+      </nav>
+    </header>
+    <main class="content-shell">
+      <section class="page-panel">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Your Cart</p>
+            <h2>Ready for checkout</h2>
+          </div>
+          <p class="section-copy">Review items, remove selections, and complete your purchase effortlessly.</p>
+        </div>
+        <div id="cartList" class="cart-list"></div>
+        <aside class="cart-summary warm-panel">
+          <h3>Cart summary</h3>
+          <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">₹0.00</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong>Free</strong></div>
+          <div class="summary-row total-row"><span>Total</span><strong id="cartTotal">₹0.00</strong></div>
+          <button id="checkoutButton" class="primary-button">Complete Purchase</button>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <script>
+    function formatINR(amount) {
+      return '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+    }
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem('bamyLuxeCart')) || [];
+      } catch { return []; }
+    }
+    function saveCart(cart) {
+      localStorage.setItem('bamyLuxeCart', JSON.stringify(cart));
+    }
+    function renderCart() {
+      const cart = getCart();
+      const cartList = document.getElementById('cartList');
+      if (!cart.length) {
+        cartList.innerHTML = `<div class="warm-panel"><h3>Your cart is empty</h3><p>Browse the luxury collection and add items to begin your order.</p></div>`;
+        document.getElementById('cartSubtotal').textContent = '₹0.00';
+        document.getElementById('cartTotal').textContent = '₹0.00';
+        return;
+      }
+      cartList.innerHTML = cart.map(item => `
+        <article class="cart-item">
+          <div class="cart-item-image" style="background-image:url('${item.image}')"></div>
+          <div class="cart-item-content">
+            <h4>${item.name}</h4>
+            <p class="product-meta"><span>${item.category}</span><span>${item.quantity} x ${formatINR(item.price * 85)}</span></p>
+            <div class="cart-item-actions">
+              <span><strong>${formatINR(item.price * item.quantity * 85)}</strong></span>
+              <button class="cart-item-remove" type="button" onclick="removeFromCart('${item.id}')">Remove</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity * 85, 0);
+      document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+      document.getElementById('cartTotal').textContent = formatINR(subtotal);
+    }
+    function removeFromCart(productId) {
+      let cart = getCart();
+      cart = cart.filter(item => item.id !== productId);
+      saveCart(cart);
+      renderCart();
+    }
+    document.getElementById('checkoutButton').addEventListener('click', function() {
+      let cart = getCart();
+      if (!cart.length) {
+        alert('Add a few items to your cart before checking out.');
+        return;
+      }
+      alert('Checkout complete! (Demo only)');
+      saveCart([]);
+      renderCart();
+    });
+    renderCart();
+  </script>
+</body>
+</html>
